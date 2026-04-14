@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>包程 — 海外 AI 产品经理</title>
+  <meta name="description"
+    content="五年互联网产品从业经验，擅长出海工具、AI 落地与商业化变现。拥有千万级月活产品迭代、多款 App 从 0 到 1 上线及 AI 全链路工作流搭建经验。" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "bg-base":    "#f8f6f2",
+            "bg-section": "#f2f0ec",
+            "text-primary":   "#2c2f2a",
+            "text-secondary": "#5a5d58",
+            "text-muted":     "#8a8d88",
+            "accent":         "#3d5c6e",
+            "accent-light":   "#d4e3eb",
+            "accent-hover":   "#2d4a5a",
+            "border-soft":    "#dcddd9",
+            "card-bg":        "#ffffff",
+            "tag-bg":         "#f0eeea",
+          },
+          fontFamily: {
+            headline: ["Manrope", "sans-serif"],
+            body:     ["Noto Sans SC", "sans-serif"],
+            label:    ["Inter", "sans-serif"],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background-color: #f8f6f2; color: #2c2f2a; -webkit-font-smoothing: antialiased; }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 350, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* Hero fade-up */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .fade-up            { opacity:0; animation:fadeUp .6s ease forwards; }
+    .fade-up-delay-1    { animation-delay:.10s; }
+    .fade-up-delay-2    { animation-delay:.20s; }
+    .fade-up-delay-3    { animation-delay:.30s; }
+    .fade-up-delay-4    { animation-delay:.45s; }
+
+    /* Scroll reveal */
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* Buttons */
+    .btn-primary  { background:#3d5c6e; color:#fff; transition:background .18s, box-shadow .18s; }
+    .btn-primary:hover { background:#2d4a5a; box-shadow:0 4px 16px rgba(61,92,110,.22); }
+    .btn-outline  { border:1.5px solid #3d5c6e; color:#3d5c6e; background:transparent; transition:background .18s, color .18s; }
+    .btn-outline:hover  { background:#d4e3eb; }
+
+    /* Cards */
+    .strength-card:hover { box-shadow:0 4px 20px rgba(61,92,110,.1); }
+    .project-card:hover .project-thumb { transform:scale(1.04); }
+
+    /* Skill tags */
+    .skill-tag { transition:background .18s, border-color .18s, color .18s; }
+    .skill-tag:hover { background:#d4e3eb; border-color:#3d5c6e; color:#3d5c6e; }
+
+    /* Nav active */
+    .nav-link.active { color:#3d5c6e; border-bottom-color:#3d5c6e; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar          { width:5px; }
+    ::-webkit-scrollbar-track    { background:#f8f6f2; }
+    ::-webkit-scrollbar-thumb    { background:#c8cac4; border-radius:4px; }
+
+    .zh-text { letter-spacing:.01em; line-height:1.9; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    }
+
+    /* highlight number */
+    .num-highlight { font-family:"Manrope",sans-serif; font-weight:800; color:#3d5c6e; }
+  </style>
+</head>
+
+<body class="font-body selection:bg-accent-light selection:text-accent">
+
+  <!-- ===== Navigation ===== -->
+  <nav id="topnav"
+    class="fixed top-0 w-full z-50 transition-all duration-300"
+    style="background:rgba(248,246,242,.88); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);">
+    <div class="flex justify-between items-center w-full px-6 md:px-10 py-4 max-w-6xl mx-auto">
+      <div class="font-headline text-base font-bold tracking-tight text-text-primary cursor-default select-none">
+        包程<span class="text-accent">.</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#strengths" class="nav-link font-label text-[0.72rem] uppercase tracking-[0.12em] font-medium text-text-secondary hover:text-accent border-b border-transparent hover:border-accent pb-0.5 transition-all duration-200">优势</a>
+        <a href="#experience" class="nav-link font-label text-[0.72rem] uppercase tracking-[0.12em] font-medium text-text-secondary hover:text-accent border-b border-transparent hover:border-accent pb-0.5 transition-all duration-200">经历</a>
+        <a href="#projects" class="nav-link font-label text-[0.72rem] uppercase tracking-[0.12em] font-medium text-text-secondary hover:text-accent border-b border-transparent hover:border-accent pb-0.5 transition-all duration-200">项目</a>
+        <a href="#skills" class="nav-link font-label text-[0.72rem] uppercase tracking-[0.12em] font-medium text-text-secondary hover:text-accent border-b border-transparent hover:border-accent pb-0.5 transition-all duration-200">技能</a>
+        <a href="#about" class="nav-link font-label text-[0.72rem] uppercase tracking-[0.12em] font-medium text-text-secondary hover:text-accent border-b border-transparent hover:border-accent pb-0.5 transition-all duration-200">关于</a>
+      </div>
+      <a href="#contact" class="btn-primary px-5 py-2 rounded font-headline font-semibold text-sm tracking-wide">联系我</a>
+    </div>
+  </nav>
+
+  <main class="pt-24 md:pt-28">
+
+    <!-- ===== A. Hero ===== -->
+    <section class="max-w-6xl mx-auto px-6 md:px-10 mb-28 md:mb-36">
+      <div class="flex flex-col md:flex-row md:items-center gap-12 md:gap-16">
+
+        <!-- Left copy -->
+        <div class="flex-1 min-w-0">
+          <span class="fade-up font-label text-[0.7rem] uppercase tracking-[0.2em] text-accent font-semibold block mb-5">
+            海外内容 AI 产品 · 上海
+          </span>
+          <h1 class="fade-up fade-up-delay-1 font-headline text-4xl md:text-6xl font-extrabold tracking-tight text-text-primary mb-4 leading-[1.12]">
+            你好，<br class="hidden md:block" />我是<span class="text-accent">包程</span>
+          </h1>
+          <p class="fade-up fade-up-delay-2 font-body text-base md:text-lg text-text-secondary zh-text max-w-xl mb-3 font-medium">
+            出海工具 · AI 产品落地 · 商业化变现
+          </p>
+          <p class="fade-up fade-up-delay-3 font-body text-sm md:text-base text-text-muted zh-text max-w-xl mb-10">
+            五年互联网产品从业经验，深耕出海工具、AI 应用与内容产品。主导过千万级月活产品迭代，将付费转化率从 <span class="num-highlight">2%</span> 提升至 <span class="num-highlight">4%</span>，单日净收益稳定 <span class="num-highlight">$5,000+</span>；曾将整体产研交付周期压缩 <span class="num-highlight">60%</span>，多款 App 全链路从 0 到 1 完成上线。设计用户福利激励体系，驱动活跃用户次日留存率从 <span class="num-highlight">70%</span> 提升至 <span class="num-highlight">83%</span>，新用户次留从 <span class="num-highlight">20%</span> 提升至 <span class="num-highlight">36%</span>。
+          </p>
+          <div class="fade-up fade-up-delay-4 flex flex-wrap gap-3">
+            <a href="#projects" class="btn-primary px-7 py-3 rounded font-headline font-bold text-sm tracking-wide">查看项目</a>
+            <a href="#contact"  class="btn-outline px-7 py-3 rounded font-headline font-bold text-sm tracking-wide">联系我</a>
+            <a href="#" class="font-headline font-semibold text-sm text-text-muted hover:text-accent transition-colors duration-200 px-4 py-3 flex items-center gap-1.5">
+              <span class="material-symbols-outlined" style="font-size:16px">download</span>
+              下载简历
+            </a>
+          </div>
+        </div>
+
+        <!-- Right portrait -->
+        <div class="flex-shrink-0 w-full md:w-[300px] fade-up fade-up-delay-2">
+          <div class="relative">
+            <div class="aspect-[4/5] bg-bg-section rounded-lg overflow-hidden" style="box-shadow:0 8px 40px rgba(44,47,42,.1);">
+              <div class="w-full h-full flex flex-col items-center justify-center bg-[#e4ecf1]">
+                <span class="material-symbols-outlined text-accent opacity-20 mb-2" style="font-size:72px">person</span>
+                <span class="font-label text-[0.6rem] uppercase tracking-widest text-text-muted opacity-50">个人照片</span>
+              </div>
+            </div>
+            <div class="absolute -bottom-5 -left-5 hidden md:block bg-card-bg px-5 py-4 rounded-lg" style="box-shadow:0 4px 20px rgba(44,47,42,.1);">
+              <p class="font-label text-[0.6rem] uppercase tracking-widest text-text-muted mb-1">当前在</p>
+              <p class="font-headline font-bold text-sm text-text-primary">海外产品经理 @ 随玩科技</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== B. Core Strengths ===== -->
+    <section id="strengths" class="py-20 md:py-28" style="background:#f2f0ec;">
+      <div class="max-w-6xl mx-auto px-6 md:px-10">
+        <div class="reveal mb-14">
+          <span class="font-label text-[0.68rem] uppercase tracking-[0.18em] text-accent font-semibold block mb-3">Core Strengths</span>
+          <h2 class="font-headline text-2xl md:text-3xl font-bold text-text-primary mb-2">核心优势</h2>
+          <div class="w-8 h-[2px] bg-accent"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+          <div class="strength-card reveal bg-card-bg rounded-lg p-7 transition-all duration-250 cursor-default">
+            <div class="w-9 h-9 rounded bg-accent-light flex items-center justify-center mb-5">
+              <span class="material-symbols-outlined text-accent" style="font-size:20px">public</span>
+            </div>
+            <h3 class="font-headline text-base font-bold text-text-primary mb-2">出海产品视野</h3>
+            <p class="font-body text-sm text-text-secondary zh-text leading-relaxed">
+              深耕东南亚、欧美及巴西市场，擅长将国内成熟变现模式（订阅 + 广告 + 代币）本地化落地。
+            </p>
+          </div>
+
+          <div class="strength-card reveal bg-card-bg rounded-lg p-7 transition-all duration-250 cursor-default" style="transition-delay:.07s">
+            <div class="w-9 h-9 rounded bg-accent-light flex items-center justify-center mb-5">
+              <span class="material-symbols-outlined text-accent" style="font-size:20px">smart_toy</span>
+            </div>
+            <h3 class="font-headline text-base font-bold text-text-primary mb-2">AI 技术落地</h3>
+            <p class="font-body text-sm text-text-secondary zh-text leading-relaxed">
+              从技术调研到产品化闭环，成功将 Stable Diffusion、大模型 Agent 落地于多款 AI 应用。
+            </p>
+          </div>
+
+          <div class="strength-card reveal bg-card-bg rounded-lg p-7 transition-all duration-250 cursor-default" style="transition-delay:.14s">
+            <div class="w-9 h-9 rounded bg-accent-light flex items-center justify-center mb-5">
+              <span class="material-symbols-outlined text-accent" style="font-size:20px">trending_up</span>
+            </div>
+            <h3 class="font-headline text-base font-bold text-text-primary mb-2">商业化驱动</h3>
+            <p class="font-body text-sm text-text-secondary zh-text leading-relaxed">
+              极强商业敏感度，通过漏斗分析与 A/B 测试驱动迭代，核心产品付费转化率翻倍，ROI 大幅提升。
+            </p>
+          </div>
+
+          <div class="strength-card reveal bg-card-bg rounded-lg p-7 transition-all duration-250 cursor-default" style="transition-delay:.21s">
+            <div class="w-9 h-9 rounded bg-accent-light flex items-center justify-center mb-5">
+              <span class="material-symbols-outlined text-accent" style="font-size:20px">rocket_launch</span>
+            </div>
+            <h3 class="font-headline text-base font-bold text-text-primary mb-2">0 到 1 全链路</h3>
+            <p class="font-body text-sm text-text-secondary zh-text leading-relaxed">
+              Owner 心态，具备从用户调研、PRD、原型到研发上线的独立产品负责能力，主导过多款 App 从零起步。设计用户福利激励体系，驱动活跃用户次日留存率从 <strong>70% 提升至 83%</strong>，新用户次留从 20% 提升至 36%。
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== C. Experience Timeline ===== -->
+    <section id="experience" class="max-w-6xl mx-auto px-6 md:px-10 py-20 md:py-28">
+      <div class="flex flex-col md:flex-row gap-12 md:gap-20">
+
+        <!-- sticky header -->
+        <div class="md:w-52 flex-shrink-0">
+          <div class="reveal md:sticky md:top-32">
+            <span class="font-label text-[0.68rem] uppercase tracking-[0.18em] text-accent font-semibold block mb-3">Experience</span>
+            <h2 class="font-headline text-2xl md:text-3xl font-bold text-text-primary mb-2">职业经历</h2>
+            <div class="w-8 h-[2px] bg-accent"></div>
+          </div>
+        </div>
+
+        <!-- timeline -->
+        <div class="flex-1 min-w-0 border-l border-border-soft pl-8 space-y-14">
+
+          <!-- Entry 1 -->
+          <div class="relative reveal">
+            <div class="absolute -left-[37px] top-1.5 w-4 h-4 rounded-full bg-accent ring-4 ring-bg-base"></div>
+            <span class="font-label text-[0.68rem] font-semibold text-accent uppercase tracking-widest mb-2 block">2023.3 — 至今</span>
+            <h3 class="font-headline text-xl font-bold text-text-primary mb-0.5">海外产品经理 / AI 产品经理</h3>
+            <p class="font-body text-sm text-text-muted mb-5">上海随玩科技有限公司（上海柳色新）</p>
+            <ul class="space-y-3">
+              <li class="flex gap-3 font-body text-sm text-text-secondary zh-text">
+                <span class="text-accent flex-shrink-0 font-bold mt-0.5">–</span>
+                主导东南亚、欧美及巴西市场 B2C 内容小说平台全链路本地化研发，将次日留存率从 <strong class="text-text-primary">70% 提升至 83%</strong>，新用户次留从 20% 提升至 36%。
+              </li>
+              <li class="flex gap-3 font-body text-sm text-text-secondary zh-text">
+                <span class="text-accent flex-shrink-0 font-bold mt-0.5">–</span>
+                重构商业化基建，设计"首充破冰礼包"与激励任务体系，付费转化率从 <strong class="text-text-primary">2% 翻倍至 4%</strong>，单日净收益稳定 $5,000+，峰值接近 $10,000。
+              </li>
+              <li class="flex gap-3 font-body text-sm text-text-secondary zh-text">
+                <span class="text-accent flex-shrink-0 font-bold mt-0.5">–</span>
+                主导 AI 情感伴侣产品从 0 到 1 孵化，撰写并调优系统提示词矩阵，实现全自动图片/视频素材生成，跑通 7 轮/min 高频互动基线。
+              </li>
+              <li class="flex gap-3 font-body text-sm text-text-secondary zh-text">
+                <span class="text-accent flex-shrink-0 font-bold mt-0.5">–</span>
+                搭建 "AI 调研 + PRD 自动生成 + 高保真原型 + 可运行代码" 全链路工作流，将产研交付周期从 1–2 周压缩至 <strong class="text-text-primary">3–5 天，效率提升 60%+</strong>。
+              </li>
+            </ul>
+          </div>
+
+          <!-- Entry 2 -->
+          <div class="relative reveal">
+            <div class="absolute -left-[37px] top-1.5 w-4 h-4 rounded-full bg-border-soft ring-4 ring-bg-base"></div>
+            <span class="font-label text-[0.68rem] font-semibold text-text-muted uppercase tracking-widest mb-2 block">2022.9 — 2023.2</span>
+            <h3 class="font-headline text-xl font-bold text-text-primary mb-0.5">产品经理</h3>
+            <p class="font-body text-sm text-text-muted mb-5">上海折耳根科技有限公司（国内 AI 提词器开创者）</p>
+            <ul class="space-y-3">
+              <li class="flex gap-3 font-body text-sm text-text-secondary zh-text">
+                <span class="text-accent flex-shrink-0 font-bold mt-0.5">–</span>
+                负责千万月活产品「爱提词」的正常迭代与 AI 技术调研落地，构建两款 AI App 并全渠道上线（iOS / Android）。
+              </li>
+              <li class="flex gap-3 font-body text-sm text-text-secondary zh-text">
+                <span class="text-accent flex-shrink-0 font-bold mt-0.5">–</span>
+                将文生图大模型及 Stable Diffusion 部署至「AI 绘画宝」，实现图生图模板库及可控图片模型生成，用户次日留存提升 <strong class="text-text-primary">3%</strong>。
+              </li>
+              <li class="flex gap-3 font-body text-sm text-text-secondary zh-text">
+                <span class="text-accent flex-shrink-0 font-bold mt-0.5">–</span>
+                产品全渠道上线后最高日收益 <strong class="text-text-primary">10w+</strong>，日新增用户 2w+；广告 eCPM 提升 1%，平均 ROI 从 70% 提升至 120%。
+              </li>
+            </ul>
+          </div>
+
+          <!-- Entry 3 -->
+          <div class="relative reveal">
+            <div class="absolute -left-[37px] top-1.5 w-4 h-4 rounded-full bg-border-soft ring-4 ring-bg-base"></div>
+            <span class="font-label text-[0.68rem] font-semibold text-text-muted uppercase tracking-widest mb-2 block">2021.6 — 2022.8</span>
+            <h3 class="font-headline text-xl font-bold text-text-primary mb-0.5">产品经理</h3>
+            <p class="font-body text-sm text-text-muted mb-5">上海影卓科技有限公司（多款 App 常年登榜 SensorTower 出海十佳，累计下载破十亿）</p>
+            <ul class="space-y-3">
+              <li class="flex gap-3 font-body text-sm text-text-secondary zh-text">
+                <span class="text-accent flex-shrink-0 font-bold mt-0.5">–</span>
+                负责千万级产品 Filimix 变现率优化，付费率从 <strong class="text-text-primary">2% 提升至 4%</strong>，用户留存提升 5%。
+              </li>
+              <li class="flex gap-3 font-body text-sm text-text-secondary zh-text">
+                <span class="text-accent flex-shrink-0 font-bold mt-0.5">–</span>
+                主导三款 App 全流程上线 Google Play：Vunkle（下载量 200 万，月活 20w+，日收益 $300+）、PDF Converter（50 万+）、OCR Scanner（50 万+）。
+              </li>
+              <li class="flex gap-3 font-body text-sm text-text-secondary zh-text">
+                <span class="text-accent flex-shrink-0 font-bold mt-0.5">–</span>
+                Vunkle 次日留存从 15% 提升至 <strong class="text-text-primary">22%</strong>，核心导出漏斗提升至 46.2%；OCR 产品新增试用比从 1.4% 提升至 2.5%。
+              </li>
+            </ul>
+          </div>
+
+          <!-- Entry 4 -->
+          <div class="relative reveal">
+            <div class="absolute -left-[37px] top-1.5 w-4 h-4 rounded-full bg-border-soft ring-4 ring-bg-base"></div>
+            <span class="font-label text-[0.68rem] font-semibold text-text-muted uppercase tracking-widest mb-2 block">2020.7 — 2021.5</span>
+            <h3 class="font-headline text-xl font-bold text-text-primary mb-0.5">产品助理 → 产品经理</h3>
+            <p class="font-body text-sm text-text-muted mb-5">敞视信息科技有限公司</p>
+            <ul class="space-y-3">
+              <li class="flex gap-3 font-body text-sm text-text-secondary zh-text">
+                <span class="text-accent flex-shrink-0 font-bold mt-0.5">–</span>
+                负责「敞视菜篮子」小程序及 C 端电商 App，梳理政府 / 市场 / 管理 B 端总后台业务流程，撰写高质量 PRD 文档。
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== D. Selected Projects ===== -->
+    <section id="projects" class="py-20 md:py-28" style="background:#f2f0ec;">
+      <div class="max-w-6xl mx-auto px-6 md:px-10">
+        <div class="reveal flex flex-col sm:flex-row sm:items-end sm:justify-between mb-14 gap-4">
+          <div>
+            <span class="font-label text-[0.68rem] uppercase tracking-[0.18em] text-accent font-semibold block mb-3">Selected Projects</span>
+            <h2 class="font-headline text-2xl md:text-3xl font-bold text-text-primary mb-2">精选项目</h2>
+            <div class="w-8 h-[2px] bg-accent"></div>
+          </div>
+          <span class="font-label text-[0.65rem] tracking-widest text-text-muted uppercase hidden sm:block">代表性工作 · 真实数据</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+          <!-- P1 -->
+          <div class="project-card reveal bg-card-bg rounded-lg overflow-hidden cursor-pointer group" style="box-shadow:0 2px 12px rgba(44,47,42,.06);">
+            <div class="overflow-hidden aspect-video">
+              <div class="project-thumb w-full h-full flex flex-col items-center justify-center transition-transform duration-500 bg-[#e0ebf0]">
+                <span class="material-symbols-outlined text-accent opacity-20 mb-1" style="font-size:52px">auto_stories</span>
+                <span class="font-label text-[0.6rem] tracking-widest text-text-muted opacity-50 uppercase">Novel Platform</span>
+              </div>
+            </div>
+            <div class="p-7">
+              <div class="flex items-start justify-between gap-4 mb-3">
+                <h3 class="font-headline text-lg font-bold text-text-primary group-hover:text-accent transition-colors duration-200">海外 B2C 小说阅读平台</h3>
+                <span class="font-label text-[0.6rem] uppercase tracking-widest text-accent font-semibold flex-shrink-0 mt-1">出海 · 商业化</span>
+              </div>
+              <p class="font-body text-sm text-text-secondary zh-text mb-4 leading-relaxed">
+                主导东南亚、欧美、巴西市场内容生态产品本地化研发，打通印尼等地区本地化电子钱包支付全链路。
+              </p>
+              <div class="space-y-1.5 mb-6">
+                <p class="font-body text-xs text-text-muted zh-text">负责：GTM 策略、商业化基建、支付链路、内容分发漏斗优化</p>
+                <p class="font-body text-xs font-medium" style="color:#3d5c6e">结果：次日留存 70% → 83%，付费转化 2% → 4%，日净收益 $5,000+，峰值近 $10,000</p>
+              </div>
+              <div class="flex gap-5">
+                <span class="font-label text-[0.7rem] uppercase tracking-widest text-text-muted">内部项目</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- P2 -->
+          <div class="project-card reveal bg-card-bg rounded-lg overflow-hidden cursor-pointer group" style="box-shadow:0 2px 12px rgba(44,47,42,.06);transition-delay:.08s">
+            <div class="overflow-hidden aspect-video">
+              <div class="project-thumb w-full h-full flex flex-col items-center justify-center transition-transform duration-500 bg-[#e4e0ea]">
+                <span class="material-symbols-outlined text-accent opacity-20 mb-1" style="font-size:52px">psychology</span>
+                <span class="font-label text-[0.6rem] tracking-widest text-text-muted opacity-50 uppercase">AI Companion</span>
+              </div>
+            </div>
+            <div class="p-7">
+              <div class="flex items-start justify-between gap-4 mb-3">
+                <h3 class="font-headline text-lg font-bold text-text-primary group-hover:text-accent transition-colors duration-200">AI 情感伴侣产品（0→1）</h3>
+                <span class="font-label text-[0.6rem] uppercase tracking-widest text-accent font-semibold flex-shrink-0 mt-1">AI · 孵化</span>
+              </div>
+              <p class="font-body text-sm text-text-secondary zh-text mb-4 leading-relaxed">
+                主导 AI 伴侣产品从 0 到 1 孵化，亲自撰写并调优系统提示词矩阵，实现全自动人物图片 + 视频素材生成流程，精准契合海外用户情感陪伴需求。
+              </p>
+              <div class="space-y-1.5 mb-6">
+                <p class="font-body text-xs text-text-muted zh-text">负责：产品定义、Prompt 工程、角色体系、用户体验设计</p>
+                <p class="font-body text-xs font-medium" style="color:#3d5c6e">结果：跑通 7 轮/min 高频互动基线，全流程自动化素材生产</p>
+              </div>
+              <div class="flex gap-5">
+                <span class="font-label text-[0.7rem] uppercase tracking-widest text-text-muted">内部项目</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- P3 -->
+          <div class="project-card reveal bg-card-bg rounded-lg overflow-hidden cursor-pointer group" style="box-shadow:0 2px 12px rgba(44,47,42,.06);transition-delay:.14s">
+            <div class="overflow-hidden aspect-video">
+              <div class="project-thumb w-full h-full flex flex-col items-center justify-center transition-transform duration-500 bg-[#dde8e2]">
+                <span class="material-symbols-outlined text-accent opacity-20 mb-1" style="font-size:52px">draw</span>
+                <span class="font-label text-[0.6rem] tracking-widest text-text-muted opacity-50 uppercase">AI Painting</span>
+              </div>
+            </div>
+            <div class="p-7">
+              <div class="flex items-start justify-between gap-4 mb-3">
+                <h3 class="font-headline text-lg font-bold text-text-primary group-hover:text-accent transition-colors duration-200">AI 绘画宝 / 手机扫描宝</h3>
+                <span class="font-label text-[0.6rem] uppercase tracking-widest text-accent font-semibold flex-shrink-0 mt-1">AI · 工具</span>
+              </div>
+              <p class="font-body text-sm text-text-secondary zh-text mb-4 leading-relaxed">
+                基于 Stable Diffusion 构建 AI 绘画产品，实现图生图模板库及可控图片模型生成；同步上线手机扫描宝与 PDF 扫描全能王，搭建 AR 测距与 AI 计数模块。
+              </p>
+              <div class="space-y-1.5 mb-6">
+                <p class="font-body text-xs text-text-muted zh-text">负责：AI 技术落地、产品架构、AR 模块调研与搭建、全渠道上线</p>
+                <p class="font-body text-xs font-medium" style="color:#3d5c6e">结果：日收益最高 10w+，日新增用户 2w+，ROI 从 70% 提升至 120%</p>
+              </div>
+              <div class="flex gap-5">
+                <span class="font-label text-[0.7rem] uppercase tracking-widest text-text-muted">iOS / Android 已上线</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- P4 -->
+          <div class="project-card reveal bg-card-bg rounded-lg overflow-hidden cursor-pointer group" style="box-shadow:0 2px 12px rgba(44,47,42,.06);transition-delay:.2s">
+            <div class="overflow-hidden aspect-video">
+              <div class="project-thumb w-full h-full flex flex-col items-center justify-center transition-transform duration-500 bg-[#e5e8db]">
+                <span class="material-symbols-outlined text-accent opacity-20 mb-1" style="font-size:52px">video_settings</span>
+                <span class="font-label text-[0.6rem] tracking-widest text-text-muted opacity-50 uppercase">Vunkle · Google Play</span>
+              </div>
+            </div>
+            <div class="p-7">
+              <div class="flex items-start justify-between gap-4 mb-3">
+                <h3 class="font-headline text-lg font-bold text-text-primary group-hover:text-accent transition-colors duration-200">Vunkle 出海工具矩阵</h3>
+                <span class="font-label text-[0.6rem] uppercase tracking-widest text-accent font-semibold flex-shrink-0 mt-1">出海 · Google Play</span>
+              </div>
+              <p class="font-body text-sm text-text-secondary zh-text mb-4 leading-relaxed">
+                主导三款出海工具 App（Vunkle / PDF Converter / OCR Scanner）从调研到 Google Play 上线的完整产品生命周期，优化订阅漏斗与广告策略。
+              </p>
+              <div class="space-y-1.5 mb-6">
+                <p class="font-body text-xs text-text-muted zh-text">负责：市场调研、产品规划、商业化体系、上线迭代</p>
+                <p class="font-body text-xs font-medium" style="color:#3d5c6e">结果：Vunkle 下载量 200 万，月活 20w+，次日留存 15% → 22%，日收益 $300+</p>
+              </div>
+              <div class="flex gap-5">
+                <a href="https://play.google.com" target="_blank" rel="noopener" class="font-label text-[0.7rem] uppercase tracking-widest text-accent font-bold hover:underline underline-offset-4">Google Play</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== E. Skills & Tools ===== -->
+    <section id="skills" class="max-w-6xl mx-auto px-6 md:px-10 py-20 md:py-28">
+      <div class="flex flex-col md:flex-row gap-12 md:gap-20">
+
+        <div class="md:w-52 flex-shrink-0">
+          <div class="reveal">
+            <span class="font-label text-[0.68rem] uppercase tracking-[0.18em] text-accent font-semibold block mb-3">Skills & Tools</span>
+            <h2 class="font-headline text-2xl md:text-3xl font-bold text-text-primary mb-2">技能与工具</h2>
+            <div class="w-8 h-[2px] bg-accent mb-4"></div>
+            <p class="font-body text-sm text-text-secondary zh-text leading-relaxed">
+              工具服务于真实问题，持续打磨方法论与工作流。
+            </p>
+          </div>
+        </div>
+
+        <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-10">
+
+          <div class="reveal">
+            <h4 class="font-label text-[0.68rem] font-bold text-accent tracking-widest uppercase mb-4">产品</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">用户研究</span>
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">PRD 撰写</span>
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">A/B 测试</span>
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">漏斗分析</span>
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">0-1 孵化</span>
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">商业化变现</span>
+            </div>
+          </div>
+
+          <div class="reveal" style="transition-delay:.07s">
+            <h4 class="font-label text-[0.68rem] font-bold text-accent tracking-widest uppercase mb-4">AI &amp; 技术</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">Stable Diffusion</span>
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">大模型 Agent</span>
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">Prompt 工程</span>
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">AI 工作流搭建</span>
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">技术可行性分析</span>
+            </div>
+          </div>
+
+          <div class="reveal" style="transition-delay:.14s">
+            <h4 class="font-label text-[0.68rem] font-bold text-accent tracking-widest uppercase mb-4">出海 &amp; 增长</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">Google Play / ASO</span>
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">订阅 &amp; 广告变现</span>
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">本地化支付</span>
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">SensorTower</span>
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">GTM 策略</span>
+            </div>
+          </div>
+
+          <div class="reveal" style="transition-delay:.2s">
+            <h4 class="font-label text-[0.68rem] font-bold text-accent tracking-widest uppercase mb-4">协作工具</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">Figma</span>
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">Notion</span>
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">Axure / 墨刀</span>
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">Jira</span>
+              <span class="skill-tag px-3.5 py-1.5 bg-tag-bg text-text-secondary border border-border-soft rounded text-sm font-body">数据埋点</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== F. About ===== -->
+    <section id="about" class="py-20 md:py-28" style="background:#f2f0ec;">
+      <div class="max-w-6xl mx-auto px-6 md:px-10">
+        <div class="max-w-2xl mx-auto text-center">
+          <div class="reveal mb-10">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent-light mb-6">
+              <span class="material-symbols-outlined text-accent" style="font-size:22px">self_improvement</span>
+            </div>
+            <span class="font-label text-[0.68rem] uppercase tracking-[0.18em] text-accent font-semibold block mb-3">About Me</span>
+            <h2 class="font-headline text-2xl md:text-3xl font-bold text-text-primary mb-2">关于我</h2>
+            <div class="w-8 h-[2px] bg-accent mx-auto"></div>
+          </div>
+          <div class="reveal">
+            <p class="font-body text-base md:text-lg text-text-secondary zh-text mb-5">
+              我习惯站在其他角色的立场考虑问题，推动团队对齐而不是各自为战。做任何项目，我会先弄清楚「为什么做」，再讨论「怎么做」。
+            </p>
+            <p class="font-body text-base text-text-secondary zh-text mb-5">
+              我对 AI 工具持续保持好奇，不只是作为用户，而是作为产品人去评估哪些技术真的能产品化、能解决真实用户的痛点。遇到没有 PMF 的项目，我会果断建议叫停，而不是靠执行量掩盖决策问题。
+            </p>
+            <p class="font-body text-base text-text-secondary zh-text">
+              快速学习、快速验证、快速迭代——这是我面对出海市场不确定性时最依赖的工作方式。
+            </p>
+          </div>
+
+          <!-- Stats -->
+          <div class="reveal mt-14 pt-12 border-t border-border-soft grid grid-cols-2 sm:grid-cols-4 gap-8">
+            <div class="text-center">
+              <span class="font-headline font-extrabold text-3xl text-text-primary block mb-1">5+</span>
+              <span class="font-label text-[0.62rem] uppercase tracking-widest text-text-muted">年产品经验</span>
+            </div>
+            <div class="text-center">
+              <span class="font-headline font-extrabold text-3xl text-text-primary block mb-1">5+</span>
+              <span class="font-label text-[0.62rem] uppercase tracking-widest text-text-muted">0-1 App</span>
+            </div>
+            <div class="text-center">
+              <span class="font-headline font-extrabold text-3xl text-text-primary block mb-1">千万</span>
+              <span class="font-label text-[0.62rem] uppercase tracking-widest text-text-muted">产品月活规模</span>
+            </div>
+            <div class="text-center">
+              <span class="font-headline font-extrabold text-3xl text-text-primary block mb-1">$10K</span>
+              <span class="font-label text-[0.62rem] uppercase tracking-widest text-text-muted">单日峰值净收</span>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div class="reveal mt-10 pt-8 border-t border-border-soft text-left flex items-start gap-4">
+            <div class="w-9 h-9 rounded bg-accent-light flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-accent" style="font-size:18px">school</span>
+            </div>
+            <div>
+              <p class="font-headline font-bold text-sm text-text-primary mb-0.5">金陵科技学院 · 自动化（统招本科）</p>
+              <p class="font-body text-xs text-text-muted zh-text">2016–2020 &nbsp;·&nbsp; 全国大学生自动化应用大赛 <strong class="text-text-primary">特等奖</strong>（上海交大，2018）&nbsp;·&nbsp; 江苏机器人大赛 <strong class="text-text-primary">二等奖</strong></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== G. Contact Footer ===== -->
+  <footer id="contact" class="py-20 md:py-28" style="background:#2c2f2a; color:#fff;">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+
+      <div class="reveal text-center mb-14">
+        <p class="font-label text-[0.68rem] uppercase tracking-[0.2em] mb-5" style="color:#d4e3eb; opacity:.7">Get in Touch</p>
+        <h2 class="font-headline text-2xl md:text-4xl font-extrabold mb-5 tracking-tight">
+          如果你对我的经历或项目感兴趣，<br class="hidden md:block" />欢迎随时联系我。
+        </h2>
+        <p class="font-body text-sm zh-text mb-10" style="color:#fff; opacity:.45">
+          职位机会、项目合作，或只是想聊聊出海 AI 产品，都欢迎。
+        </p>
+        <a href="mailto:baocheng1108@gmail.com"
+          class="inline-block btn-primary px-10 py-4 rounded font-headline font-bold text-base tracking-wide">
+          发邮件给我
+        </a>
+      </div>
+
+      <!-- links -->
+      <div class="reveal border-t pt-12 mb-12" style="border-color:rgba(255,255,255,.1);">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+          <div class="text-center sm:text-left">
+            <p class="font-label text-[0.65rem] uppercase tracking-widest mb-2" style="color:#fff; opacity:.4">邮箱</p>
+            <a href="mailto:baocheng1108@gmail.com" class="font-body text-sm hover:opacity-100 transition-opacity" style="color:#fff; opacity:.7">baocheng1108@gmail.com</a>
+          </div>
+          <div class="text-center sm:text-left">
+            <p class="font-label text-[0.65rem] uppercase tracking-widest mb-2" style="color:#fff; opacity:.4">电话</p>
+            <span class="font-body text-sm" style="color:#fff; opacity:.7">133-2806-8303</span>
+          </div>
+          <div class="text-center sm:text-left">
+            <p class="font-label text-[0.65rem] uppercase tracking-widest mb-2" style="color:#fff; opacity:.4">所在地</p>
+            <span class="font-body text-sm" style="color:#fff; opacity:.7">上海 · 随时可约咖啡</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- bottom -->
+      <div class="reveal border-t pt-8 flex flex-col sm:flex-row justify-between items-center gap-4" style="border-color:rgba(255,255,255,.1);">
+        <div class="font-headline font-bold text-lg tracking-tight">
+          包程<span style="color:#d4e3eb; opacity:.5">.</span>
+        </div>
+        <p class="font-body text-xs" style="color:#fff; opacity:.3">© 2025 · 出海 · AI · 产品</p>
+        <div class="flex gap-6">
+          <span class="font-label text-[0.68rem] uppercase tracking-widest" style="color:#fff; opacity:.35">上海</span>
+          <span class="font-label text-[0.68rem] uppercase tracking-widest" style="color:#fff; opacity:.35">求职中</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => io.observe(el));
+
+    // Nav shadow on scroll
+    const nav = document.getElementById('topnav');
+    window.addEventListener('scroll', () => {
+      nav.style.boxShadow = window.scrollY > 60 ? '0 1px 24px rgba(44,47,42,.08)' : 'none';
+    });
+
+    // Active nav highlight
+    const sections = document.querySelectorAll('section[id], footer[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { threshold: 0.35 }).forEach ? (() => {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+          }
+        });
+      }, { threshold: 0.35 });
+      sections.forEach(s => obs.observe(s));
+    })() : null;
+  </script>
+
+</body>
+</html>
